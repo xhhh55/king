@@ -1,0 +1,521 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoVerse | عالمك، مشروعك، في دقائق</title>
+  <meta name="description" content="منصة AutoVerse لتوليد مواقع وتطبيقات وألعاب وأفلام قصيرة تلقائيًا حسب الميزانية، مع رؤية، أمان، وخطة تنفيذ موسّعة ودمج Web3." />
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    :root {
+      --bg: #0b0f17;          /* خلفية */
+      --card: #121826;        /* بطاقات */
+      --muted: #a6b1c2;       /* نص ثانوي */
+      --txt: #e8eefc;         /* نص أساسي */
+      --primary: #6e8bff;     /* أساسي */
+      --primary-2: #8e73ff;   /* تدرّج */
+      --accent: #00e0b8;      /* لون مساعد */
+      --danger: #ff647c;
+      --ring: 0 0 0 3px rgba(110,139,255,.25);
+      --radius: 20px;
+      --max: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; font-family: 'Tajawal', system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(110,139,255,.15), transparent 60%),
+                  radial-gradient(900px 500px at -10% 20%, rgba(0,224,184,.12), transparent 60%),
+                  var(--bg);
+      color: var(--txt);
+      scroll-behavior: smooth;
+    }
+
+    .container { width: min(var(--max), 92%); margin: 0 auto; }
+    header { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(8px); background: rgba(11,15,23,.6); border-bottom: 1px solid rgba(255,255,255,.06); }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .5px; }
+    .logo { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--primary), var(--accent)); display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+    .logo i { color: #0b0f17; }
+    nav a { color: var(--muted); text-decoration: none; margin: 0 10px; font-weight: 500; }
+    nav a:hover, nav a.active { color: var(--txt); }
+    .btn { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; border: 0; padding: 10px 16px; border-radius: 12px; cursor: pointer; font-weight: 700; box-shadow: 0 8px 24px rgba(110,139,255,.35); }
+    .btn.ghost { background: transparent; border: 1px solid rgba(255,255,255,.12); color: var(--txt); box-shadow: none; }
+
+    /* Hero */
+    .hero { padding: 70px 0 40px; position: relative; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+    .title { font-size: clamp(28px, 4vw, 48px); line-height: 1.2; margin: 0 0 14px; }
+    .subtitle { color: var(--muted); font-size: clamp(16px, 2.2vw, 19px); margin-bottom: 22px; }
+    .hero-card { background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.08); padding: 18px; border-radius: var(--radius); box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .chip { padding: 6px 10px; border: 1px solid rgba(255,255,255,.1); border-radius: 999px; font-size: 13px; color: var(--muted); }
+
+    /* Generator Card */
+    .gen { background: var(--card); border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius); padding: 16px; }
+
+
+.gen h3 { margin: 0 0 12px; font-size: 18px; }
+    .field { display: grid; gap: 8px; margin: 10px 0 16px; }
+    .field label { color: var(--muted); font-size: 14px; }
+    .input, select, textarea { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); color: var(--txt); padding: 10px 12px; border-radius: 10px; outline: none; }
+    .input:focus, select:focus, textarea:focus { box-shadow: var(--ring); }
+    .range { width: 100%; }
+    .hint { color: var(--muted); font-size: 12px; }
+
+    .result { margin-top: 14px; border-top: 1px dashed rgba(255,255,255,.12); padding-top: 14px; display: none; }
+    .result .card { background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.1); border-radius: 14px; padding: 12px; display: grid; gap: 8px; }
+
+    /* Sections */
+    section { padding: 60px 0; }
+    .sec-title { font-size: 26px; margin: 0 0 10px; }
+    .sec-sub { color: var(--muted); margin: 0 0 24px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { background: var(--card); border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius); padding: 16px; }
+    .card h4 { margin: 0 0 6px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); }
+
+    /* Pricing */
+    .price { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .plan { background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.1); padding: 18px; border-radius: var(--radius); display: grid; gap: 10px; }
+    .plan h3 { margin: 0; }
+    .tag { font-size: 13px; color: var(--accent); }
+    .price-num { font-size: 32px; font-weight: 800; }
+    .features { display: grid; gap: 8px; color: var(--muted); }
+
+    /* Vision & Whitepaper */
+    .prose { color: var(--muted); line-height: 1.9; }
+    details { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 12px 14px; margin: 10px 0; }
+    details[open] { background: rgba(255,255,255,.06); }
+    summary { cursor: pointer; font-weight: 700; color: var(--txt); }
+
+    /* Footer */
+    footer { border-top: 1px solid rgba(255,255,255,.06); padding: 20px 0 40px; color: var(--muted); }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .grid-3, .price { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo"><i class="fa-solid fa-atom"></i></div>
+        <span>AutoVerse</span>
+      </div>
+      <nav>
+        <a href="#features">المميزات</a>
+        <a href="#about">عن AutoVerse</a>
+        <a href="#services">الخدمات</a>
+        <a href="#whitepaper">الرؤية والخطة</a>
+        <a href="#security">الأمان</a>
+        <a href="#pricing">الأسر</a>
+        <a href="#generator">أنشئ الآن</a>
+        <a href="#contact">تواصل</a>
+      </nav>
+      <button class="btn" onclick="document.getElementById('generator').scrollIntoView({behavior:'smooth'})"><i class="fa-solid fa-bolt"></i> جرّبه الآن</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <h1 class="title">حوّل ميزانيتك إلى <span style="background:linear-gradient(135deg,var(--primary),var(--accent)); -webkit-background-clip:text; background-clip:text; color:transparent;">موقع</span> أو <span style="background:linear-gradient(135deg,var(--accent),var(--primary-2)); -webkit-background-clip:text; background-clip:text; color:transparent;">تطبيق</span> أو <span style="background:linear-gradient(135deg,#ff8ad4,var(--accent)); -webkit-background-clip:text; background-clip:text; color:transparent;">لعبة</span> أو <span style="background:linear-gradient(135deg,#ffd467,var(--primary)); -webkit-background-clip:text; background-clip:text; color:transparent;">فيلم قصير</span>… في دقائق</h1>
+
+
+<p class="subtitle">AutoVerse منصة تولّد المشاريع تلقائيًا بجودة تتناسب مع ميزانيتك—من صفحة واحدة بسيطة وحتى منتجات متكاملة، مع رؤية واضحة وخطة تنفيذ رشيقة.</p>
+        <div class="chips">
+          <span class="chip"><i class="fa-regular fa-circle-check"></i> توليد تلقائي</span>
+          <span class="chip"><i class="fa-regular fa-clock"></i> تنفيذ سريع</span>
+          <span class="chip"><i class="fa-solid fa-shield-halved"></i> تسليم آمن</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="gen" id="generator">
+          <h3><i class="fa-solid fa-wand-magic-sparkles"></i> مُولِّد المشروع</h3>
+          <div class="field">
+            <label for="type">نوع المشروع</label>
+            <select id="type" aria-label="نوع المشروع">
+              <option value="website">موقع إلكتروني</option>
+              <option value="app">تطبيق جوال</option>
+              <option value="game">لعبة</option>
+              <option value="video">فيلم/فيديو قصير</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="budget">ميزانيتك (بالدولار): <span id="budgetValue">100</span>$</label>
+            <input id="budget" class="range" type="range" min="20" max="2000" step="10" value="100" />
+            <div class="hint">ستتكيّف جودة القالب والخصائص تلقائيًا وفقًا لقيمة الميزانية.</div>
+          </div>
+          <div class="field">
+            <label for="details">وصف مختصر</label>
+            <textarea id="details" rows="3" placeholder="مثال: متجر أدوات رياضية محلي بخريطة تواصل وسلة شراء"></textarea>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <button id="generateBtn" class="btn"><i class="fa-solid fa-rocket"></i> أنشئ معاينة</button>
+            <button id="clearBtn" class="btn ghost"><i class="fa-regular fa-trash-can"></i> مسح</button>
+          </div>
+
+          <div class="result" id="result">
+            <div class="card">
+              <strong id="resTitle">—</strong>
+              <div id="resSummary" style="color:var(--muted);"></div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+                <a id="resPreview" class="btn" href="#" target="_blank" rel="noopener"><i class="fa-regular fa-eye"></i> معاينة تجريبية</a>
+                <a id="resDownload" class="btn ghost" href="#"><i class="fa-solid fa-file-zipper"></i> تحميل نموذج .zip</a>
+              </div>
+              <small class="hint">*هذه معاينة وهمية للمخطط فقط. لاحقًا تربط الزرّين بالمولد الحقيقي والـAPI.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features">
+    <div class="container">
+      <h2 class="sec-title">لماذا AutoVerse؟</h2>
+      <p class="sec-sub">سرعة التنفيذ، جودة متدرجة، وتسليم آمن يناسب الأفراد والشركات الناشئة.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h4><i class="fa-solid fa-bolt"></i> سرعة مذهلة</h4>
+          <p>من دقائق إلى ساعات حسب الميزانية، مع قوالب جاهزة وذكاء اصطناعي لتوليد المحتوى.</p>
+        </div>
+        <div class="card">
+          <h4><i class="fa-solid fa-layer-group"></i> قوالب ذكية</h4>
+          <p>مكتبة قوالب لمواقع، تطبيقات، ألعاب، وفيديو—تتوسع بمرور الوقت وتضمن ثبات الجودة.</p>
+        </div>
+        <div class="card">
+          <h4><i class="fa-solid fa-shield"></i> تسليم آمن</h4>
+          <p>توقيعات تنزيل، روابط مؤقتة، وتخزين سحابي موثوق (R2/S3) مع تشفير قوي.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Vision -->
+  <section id="about">
+    <div class="container">
+      <h2 class="sec-title">عن AutoVerse — الرؤية</h2>
+      <div class="prose">
+        <p><strong>الرؤية:</strong> "أن نصنع منصة ذكية شاملة، تمكّن أي شخص أو شركة من تحويل أفكاره إلى مشروع رقمي متكامل — سواء كان موقعًا أو تطبيقًا أو لعبةً أو فيلمًا — بسرعة فائقة وبتكلفة مرنة، مع ضمان أعلى معايير التشفير والأمان والدقّة في كل تفاصيل العملية، من إنشاء المشروع وحتى تسليمه."</p>
+
+
+<ul>
+          <li><strong>الأتمتة والذكاء الاصطناعي:</strong> توليد مشاريع بجودة متدرجة حسب الميزانية.</li>
+          <li><strong>التشفير والأمان:</strong> تشفير أثناء النقل والتخزين، وإدارة أسرار آمنة.</li>
+          <li><strong>الدقة والجودة:</strong> نتائج متوافقة مع المعايير الحديثة ومعاينة قبل التسليم.</li>
+          <li><strong>الوصول الشامل:</strong> تجربة متاحة عالميًا من الأفراد إلى الشركات.</li>
+          <li><strong>المرونة المستقبلية:</strong> دعم Web/Mobile/Games/Films ودمج Web3 تدريجيًا.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <h2 class="sec-title">الخدمات</h2>
+      <p class="sec-sub">توليد تلقائي لمشاريع رقمية متكاملة بحسب نوع المشروع والميزانية.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h4><i class="fa-solid fa-globe"></i> مواقع الويب</h4>
+          <p>Landing/Company/Store مع توليد نصوص وصور أولية ونشر تلقائي أو ملف .zip.</p>
+        </div>
+        <div class="card">
+          <h4><i class="fa-solid fa-mobile-screen"></i> تطبيقات الجوال</h4>
+          <p>Flutter/React Native: مصادقة، اتصال API، وتسليم APK/TestFlight.</p>
+        </div>
+        <div class="card">
+          <h4><i class="fa-solid fa-gamepad"></i> الألعاب</h4>
+          <p>Unity/Godot قوالب جاهزة مع أصول مولَّدة وتصدير WebGL/Android.</p>
+        </div>
+        <div class="card">
+          <h4><i class="fa-solid fa-film"></i> الأفلام/الفيديو</h4>
+          <p>Script/Storyboard توليدي + تعليق صوتي وموسيقى AI وتجميع MP4.</p>
+        </div>
+        <div class="card">
+          <h4><i class="fa-brands fa-ethereum"></i> تكامل Web3</h4>
+          <p>سجل ملكية (hash) على السلسلة، دفع بالعملات المستقرة، وترخيص NFT اختياري.</p>
+        </div>
+        <div class="card">
+          <h4><i class="fa-solid fa-gear"></i> تخصيص متقدم</h4>
+          <p>تكاملات API، لوحات إدارة، ونشر مؤتمت بحسب الاحتياج.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Whitepaper / Plan (details/summary) -->
+  <section id="whitepaper">
+    <div class="container">
+      <h2 class="sec-title">الرؤية والخطة الموسّعة (Whitepaper مختصر)</h2>
+      <p class="sec-sub">ملخّص الأقسام الرئيسية لخطة AutoVerse — يمكنك فتح أي قسم للتفاصيل.</p>
+
+      <details>
+        <summary>1) الملخّص التنفيذي</summary>
+        <div class="prose"><p>منصة توليد للمواقع/التطبيقات/الألعاب/الفيديو بجودة متدرجة + أمان قوي + تكامل Web3 تدريجي (بصمة ملكية ودفع مستقر).</p></div>
+      </details>
+      <details>
+        <summary>2) المشكلة والحل</summary>
+        <div class="prose"><p>المشكلة: بناء منتج يحتاج وقت وفريق. الحل: توليد تلقائي يقلل الوقت والتكلفة مع جودة يمكن الوثوق بها.</p></div>
+      </details>
+      <details>
+        <summary>3) الرؤية والقيم</summary>
+        <div class="prose"><p>الأمان أولاً، الشفافية، الدقة، الأداء، واحترام الخصوصية.</p></div>
+      </details>
+      <details>
+        <summary>4) نطاق المنتج</summary>
+        <div class="prose"><ul><li>Web</li><li>Mobile</li><li>Games</li><li>AI Video</li></ul></div>
+      </details>
+      <details>
+        <summary>5) تجربة المستخدم</summary>
+        <div class="prose"><p>اختيار النوع والميزانية → تقدير تلقائي → دفع → معالجة عبر Jobs → معاينة → تسليم/نشر → (اختياري) تسجيل ملكية.</p></div>
+      </details>
+      <details>
+        <summary>6) المعمارية التقنية</summary>
+        <div class="prose"><p>Next.js → API → Redis/BullMQ → Workers → R2/S3 → Postgres + Edge/WAF ومراقبة.</p></div>
+      </details>
+      <details>
+        <summary>7) طبقة الذكاء الاصطناعي</summary>
+        <div class="prose"><p>قوالب ثابتة + تخصيص بالـPrompts، Orchestrator لخطوات التوليد، تتبع تكلفة لكل Job.</p></div>
+      </details>
+      <details>
+        <summary>8) الأمن والتشفير</summary>
+        <div class="prose"><p>TLS، تشفير التخزين، إدارة أسرار، RBAC، Audit Logs، CSP/CORS، Rate Limit.</p></div>
+
+
+</details>
+      <details>
+        <summary>9) تكامل البلوك تشين (Web3)</summary>
+        <div class="prose"><p>سلسلة منخفضة الرسوم (Polygon/Base/BNB). تخزين Off-chain وتسجيل hash/URI On-chain، محافظ Non-custodial أو Social.</p></div>
+      </details>
+      <details>
+        <summary>10) نموذج العمل</summary>
+        <div class="prose"><p>اشتراكات + رصيد استخدام + خدمات مضافة + رسوم معاملات Web3 عند اللزوم.</p></div>
+      </details>
+      <details>
+        <summary>11) خارطة الطريق</summary>
+        <div class="prose"><p>0–3 أشهر (Web MVP) → 4–6 (Mobile+Video) → 7–9 (Games+GPU) → 10–12 (Registry/NFT) → 12–18 (dApp جزئي).</p></div>
+      </details>
+      <details>
+        <summary>12) المقاييس</summary>
+        <div class="prose"><p>Conversion، CAC/LTV، هامش الربح، زمن التسليم، نجاح Jobs، مشاريع مسجلة على السلسلة.</p></div>
+      </details>
+      <details>
+        <summary>13) المخاطر والتخفيف</summary>
+        <div class="prose"><p>جودة AI، تكاليف GPU، تعقيد Web3، أمن مفاتيح → قوالب محكمة، مزودون متعددون، نطاق قانوني واضح، KMS.</p></div>
+      </details>
+      <details>
+        <summary>14) الحوكمة والامتثال</summary>
+        <div class="prose"><p>شروط استخدام، سياسة خصوصية، سجلات تدقيق، قنوات بلاغ أمني.</p></div>
+      </details>
+      <details>
+        <summary>15) التكديس التقني المقترح</summary>
+        <div class="prose"><p>Next.js, Nest/Laravel, Postgres, Redis/BullMQ, R2/S3, Cloudflare, Sentry/Grafana, Ethers.js.</p></div>
+      </details>
+      <details>
+        <summary>16) واجهات العقود الذكية (مثال)</summary>
+        <div class="prose"><p>ProjectRegistry، LicenseNFT، Payments/Escrow (ملخص وظائف).</p></div>
+      </details>
+      <details>
+        <summary>17) الخلاصة</summary>
+        <div class="prose"><p>AutoVerse = سرعة + أمان + شفافية ملكية. يبدأ صغيرًا ويتوسع بثبات.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- Security -->
+  <section id="security">
+    <div class="container">
+      <h2 class="sec-title">الأمان والخصوصية</h2>
+      <p class="sec-sub">نلتزم بأعلى معايير التشفير وحماية البيانات والملفات والإجراءات القانونية.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h4><i class="fa-solid fa-lock"></i> تشفير شامل</h4>
+          <p>TLS 1.2+ أثناء النقل، AES-256 أثناء التخزين (R2/S3) مع مفاتيح مُدارة.</p>
+        </div>
+        <div class="card">
+          <h4><i class="fa-solid fa-user-shield"></i> سياسات وصول</h4>
+          <p>أقل الصلاحيات، RBAC، سجلات تدقيق، إدارة سرية عبر KMS/Secrets Manager.</p>
+        </div>
+        <div class="card">
+          <h4><i class="fa-solid fa-shield-halved"></i> حماية التطبيق</h4>
+          <p>WAF، Rate Limit، CSP/CORS صارمة، حماية CSRF، مراقبة آنية للأخطاء.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <div class="container">
+      <h2 class="sec-title">خطط تناسب ميزانيتك</h2>
+      <p class="sec-sub">كل خطة تضبط الخصائص تلقائيًا وفقًا لنوع المشروع.</p>
+      <div class="price">
+        <div class="plan">
+          <span class="tag">Start</span>
+          <h3>أساسي</h3>
+          <div class="price-num">20$–99$</div>
+          <div class="features">
+            <div>• صفحة واحدة أو فيديو 15–30 ثانية</div>
+            <div>• تخصيص ألوان وشعار</div>
+            <div>• تسليم سريع</div>
+          </div>
+        </div>
+        <div class="plan" style="border-color:rgba(0,224,184,.35); box-shadow: 0 12px 40px rgba(0,224,184,.08);">
+          <span class="tag">Popular</span>
+          <h3>متقدم</h3>
+          <div class="price-num">100$–499$</div>
+          <div class="features">
+            <div>• عدة صفحات / ميزات أساسية للتطبيق</div>
+            <div>• لعبة بسيطة أو فيديو 30–90 ثانية</div>
+            <div>• دعم أولي وتعديلات محدودة</div>
+          </div>
+        </div>
+        <div class="plan">
+
+
+<span class="tag">Pro</span>
+          <h3>احترافي</h3>
+          <div class="price-num">500$–2000$</div>
+          <div class="features">
+            <div>• مشاريع متكاملة + تكاملات</div>
+            <div>• لعبة أكبر أو فيلم 2–5 دقائق</div>
+            <div>• دعم موسّع ونشر تلقائي</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / CTA -->
+  <section id="contact">
+    <div class="container">
+      <div class="card" style="display:grid; gap:10px;">
+        <h3>جاهز تبدأ؟</h3>
+        <p class="sec-sub">ارسل الفكرة والميزانية، ونرجع لك بمعاينة خلال وقت قصير.</p>
+        <form onsubmit="event.preventDefault(); alert('تم استلام طلبك. سنعود إليك قريبًا 🚀');">
+          <div class="grid-3" style="grid-template-columns: 1fr 1fr 1fr; gap:10px;">
+            <input class="input" required type="text" placeholder="اسمك" />
+            <input class="input" required type="email" placeholder="بريدك" />
+            <input class="input" required type="tel" placeholder="واتساب/هاتف" />
+          </div>
+          <textarea class="input" rows="4" placeholder="اكتب وصفًا مختصرًا للمشروع"></textarea>
+          <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn" type="submit"><i class="fa-solid fa-paper-plane"></i> أرسل الطلب</button>
+            <a class="btn ghost" href="#generator"><i class="fa-solid fa-wand-magic-sparkles"></i> أو جرّب المولّد</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="logo" style="width:28px; height:28px;"><i class="fa-solid fa-atom"></i></div>
+        <strong>AutoVerse</strong>
+      </div>
+      <div>© <span id="year"></span> AutoVerse. جميع الحقوق محفوظة.</div>
+      <div style="display:flex; gap:12px;">
+        <a href="#" aria-label="X" style="color:var(--muted)"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="Instagram" style="color:var(--muted)"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="LinkedIn" style="color:var(--muted)"><i class="fa-brands fa-linkedin"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Budget slider UI
+    const budget = document.getElementById('budget');
+    const budgetValue = document.getElementById('budgetValue');
+    budget.addEventListener('input', () => budgetValue.textContent = budget.value);
+
+    // Fake generator (placeholder logic for MVP demo)
+    const generateBtn = document.getElementById('generateBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const result = document.getElementById('result');
+    const resTitle = document.getElementById('resTitle');
+    const resSummary = document.getElementById('resSummary');
+    const resPreview = document.getElementById('resPreview');
+    const resDownload = document.getElementById('resDownload');
+
+    function tierFromBudget(v){
+      v = Number(v);
+      if (v < 100) return { tier: 'أساسي', pages: 1, video: '15–30 ثانية', app: 'شاشة واحدة', game: 'Level بسيط' };
+      if (v < 500) return { tier: 'متقدم', pages: 3, video: '30–90 ثانية', app: '3–5 شاشات', game: 'مستويين' };
+      return { tier: 'احترافي', pages: 6, video: '2–5 دقائق', app: 'ميزات أساسية + API', game: '3–5 مستويات' };
+    }
+
+    generateBtn.addEventListener('click', () => {
+      const type = document.getElementById('type').value;
+      const v = budget.value;
+      const t = tierFromBudget(v);
+      const desc = document.getElementById('details').value.trim() || 'مشروع عام';
+
+      const typeLabel = { website: 'موقع إلكتروني', app: 'تطبيق جوال', game: 'لعبة', video: 'فيلم/فيديو قصير' }[type];
+
+
+resTitle.textContent = `${typeLabel} – خطة ${t.tier} (${v}$)`;
+      let bullets = '';
+      if(type==='website') bullets =` • صفحات: ${t.pages}\n• تصميم متوافق مع الجوال\n• ألوان وشعار\n• نموذج تواصل/سلة (حسب الوصف)`;
+      if(type==='app') bullets = `• شاشات: ${t.app}\n• مصادقة اختيارية\n• اتصال API\n• نشر نسخة تجريبية`;
+      if(type==='game') bullets = `• ${t.game}\n• أصول مرئية وموسيقية أساسية\n• تصدير WebGL/Android\n• شاشة رئيسية ونقاط`;
+      if(type==='video') bullets = `• طول: ${t.video}\n• Script & Voiceover\n• توليد مشاهد تلقائي\n• تصدير MP4`;
+
+      resSummary.innerHTML = `<div style="white-space: pre-line">${bullets}\n\nالوصف: ${desc}</div>`;
+
+      // Demo links (replace later with real preview/build endpoints)
+      resPreview.href = '#';
+      resDownload.href = '#';
+
+      result.style.display = 'block';
+      result.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+
+    clearBtn.addEventListener('click', () => {
+      document.getElementById('type').value = 'website';
+      budget.value = 100; budgetValue.textContent = 100;
+      document.getElementById('details').value = '';
+      result.style.display = 'none';
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Active nav link on scroll (basic)
+    const sections = ['features','about','services','whitepaper','security','pricing','generator','contact'];
+    const navLinks = document.querySelectorAll('nav a');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const id = entry.target.id;
+        const link =` Array.from(navLinks).find(a => a.getAttribute('href') === #${id})`;
+        if (entry.isIntersecting) {
+          navLinks.forEach(a => a.classList.remove('active'));
+          if (link) link.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+  </script>
+</body>
+</html>
